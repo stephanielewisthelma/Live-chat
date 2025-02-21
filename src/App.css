@@ -3,8 +3,14 @@
   margin: 0;
   box-sizing: border-box;
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  color: #D9E0EE;
 }
 
+/* primary text => #D9E0EE */
+/* secondary text => #C4A7E7 */
+/* User bubble => #403D52 */
+/* others bubble => #2C2B3C */
+/* active items => #F38BA8 */
 
 
 .onboarding-page-wrap{
@@ -14,22 +20,21 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: #141414;
+  background-color: #1E1E2E;
 }
 
 
 .welcome-box{
   width: 500px;
-  height: 400px;
+  height: 480px;
   /* background-color: aqua; */
-  border: 2px solid lightgray;
+  border: 2px solid;
   border-radius: 5px;
-  color: white;
   padding: 25px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  box-shadow: 0 0 15px rgba(211, 211, 211, 0.4);
+  box-shadow: 0 0 15px rgba(211, 211, 211, 0.3);
 }
 
 .welcome-box > h2{
@@ -49,6 +54,7 @@
   flex-direction: column;
   gap: 5px;
   margin-top: 10px;
+  position: relative;
 }
 
 .input-wrappper > input{
@@ -58,13 +64,21 @@
   outline: 1px solid lightgray;
   background-color: transparent;
   border-radius: 2px;
-  padding: 0 15px;
+  padding: 0 45px 0 15px;
   font-size: 18px;
   color: white;
 }
 
 .input-wrappper > input:focus{
-  outline: 2px solid lightgray;
+  outline: 2px solid;
+}
+
+#eye{
+  font-size: 16px;
+  position: absolute;
+  right: 15px;
+  bottom: 10px;
+  cursor: pointer;
 }
 
 
@@ -75,16 +89,34 @@ button.join-chat{
   align-self: center;
   margin-top: 30px;
   background-color: transparent;
-  border: 2px solid lightgray;
-  border-radius: 2px;
-  color: white;
+  border: 2px solid;
+  border-radius: 3px;
   font-size: 18px;
+  margin-bottom: 15px;
   cursor: pointer;
 }
 
 button.join-chat:hover{
-  background-color: lightgray;
-  color: black;
+  transition: 300ms;
+  background-color: #D9E0EE;
+  color: #1E1E2E;
+  font-weight: 600;
+}
+
+
+p#alternative-link{
+  font-size: 14px;
+  font-style: italic;
+}
+
+#login-link{
+  font-style: normal;
+  color: #F38BA8;
+  text-decoration: none;
+}
+
+#login-link:hover{
+  text-decoration: underline;
 }
 
 
@@ -100,20 +132,34 @@ button.join-chat:hover{
   height: 100vh;
   display: grid;
   grid-template-columns: 1fr 5fr;
-  background-color: #141414;
+  /* background-color: #141414; */
+  background-color: #1E1E2E;
 }
 
 .members-panel{
-  border-right: 2px solid lightgray;
+  border-right: 1px solid;
 }
 
 
 .chats-display{
-  padding: 50px 25px 30px;
-  background-image: url(./assets/pexels-adrien-olichon-1257089-2387793.jpg);
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  padding: 50px 25px 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 60px ;
+  row-gap: 10px;
+}
+
+.chat-message-div{
+  width: 100%;
+  height: fit-content;
+  padding: 10px 5px;
+  display: flex;
+  /* background-color: pink; */
+}
+
+.chat-area{
+  display: flex;
+  flex-direction: column;
 }
 
 
@@ -121,28 +167,86 @@ button.join-chat:hover{
 
 
 .chat-line{
-  width: 100%;
+  width: fit-content;
   height: fit-content;
   display: flex;
+  /* background-color: red; */
 }
 
 .bubble-wrap{
   width: 400px;
   height: fit-content;
-  background-color: #141414;
-  box-shadow: 0 0 10px rgba(211, 211, 211, 0.2);
-  border-radius: 15px;
-  padding: 20px;
-  color: white;
+  /* background-color: #141414; */
+  /* background-color: #403D52; */
+  background-color: #2C2B3C;
+  box-shadow: 0 0 5px rgba(211, 211, 211, 0.1);
+  border-radius: 10px;
+  padding: 10px 20px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
 }
 
 .bubble-wrap > h4{
   font-size: 16px;
+  color: green;
 }
 
 .bubble-wrap > p{
   font-size: 16px;
+}
+
+
+
+
+.chat-input-div{
+  /* background-color: #D9E0EE; */
+  border: 1px solid;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  position: relative;
+}
+
+input.chat-input{
+  width: 100%;
+  height: 90%;
+  border: none;
+  background-color: transparent;
+  /* outline: 1px solid; */
+  padding: 0 80px 0 20px;
+  font-size: 18px;
+}
+
+input.chat-input::placeholder{
+  font-style: italic;
+  font-size: 17px;
+}
+
+input.chat-input:focus{
+  outline: none;
+}
+
+.send-msg-butn{
+  width: 60px;
+  height: 85%;
+  background-color: transparent;
+  border: none;
+  border-radius: 5px;
+  position: absolute;
+  right: 4px;
+}
+
+.send-msg-butn:hover{
+  transition: 300ms;
+  background-color: #F38BA8;
+  cursor: pointer;
+}
+
+.send-msg-butn:hover  .send-icon{
+  font-size: 28px;
+}
+
+.send-icon{
+  font-size: 24px;
 }

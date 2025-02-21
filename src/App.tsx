@@ -1,15 +1,23 @@
 import { Route, Routes } from 'react-router-dom';
 import './App.css'
-import OnboardingPage from './components/OnboardingPage';
-import ChatRoom from './components/ChatRoom';
+import OnboardingPage from './pages/OnboardingPage';
+import ChatRoom from './pages/ChatRoom';
+import SocketChat from './components/SocketTest';
+import { Toaster } from 'sonner';
+import VerifyOtp from './pages/VerifyOtp';
+
 
 function App() {
 
   return (
     <>
+      <Toaster position='top-right' richColors theme='dark'/>
       <Routes>
         <Route path='/' element={<OnboardingPage/>} />
+        <Route path='/verify' element={<VerifyOtp/>} />
+        <Route path='/login' element={<VerifyOtp/>} />
         <Route path='/chatroom' element={<ChatRoom/>} />
+        <Route path='/test' element={<SocketChat/>} />
       </Routes>
     </>
   )
