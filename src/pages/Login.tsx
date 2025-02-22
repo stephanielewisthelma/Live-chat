@@ -1,8 +1,10 @@
 import axios from "axios";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { URL } from "../config/interface";
+import { LuEye } from "react-icons/lu";
+import { LuEyeOff } from "react-icons/lu";
 
 
 const Login = () => {
@@ -14,7 +16,7 @@ const Login = () => {
 
     const submitData = {email: email, password: password};
 
-    const handleSignup = async()=>{
+    const handleLogin = async()=>{
         if(email==='' || password==='' ) {
             toast.error('Fill in all the fields');
         }else if(password.length < 8) {
@@ -40,10 +42,10 @@ const Login = () => {
   return (
     <>
         <div className="onboarding-page-wrap">
-            <div className="welcome-box">
+            <div className="welcome-box" style={{height:'420px'}}>
                 <h2>Welcome to Live Chat</h2>
 
-                <p>Enter your details to register.</p>
+                <p>Enter your details to join the chat.</p>
 
                 <div className="input-wrappper">
                     <label htmlFor="email-input">Email</label>
@@ -62,11 +64,11 @@ const Login = () => {
                     }
                 </div>
 
-                <button className="join-chat" onClick={handleSignup}>
-                    Sign up
+                <button className="join-chat" onClick={handleLogin}>
+                    Login
                 </button>
 
-                <p id="alternative-link">Already registered? <Link to={'/login'} id="login-link"> Login </Link> </p>
+                <p id="alternative-link">Already registered? <Link to={'/'} id="login-link"> signup </Link> </p>
             </div>
         </div>
     </>
