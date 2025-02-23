@@ -372,3 +372,18 @@ textarea.chat-input::-webkit-scrollbar{
 .send-icon{
   font-size: 24px;
 }
+
+
+.users-typing{
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+p#users-typing-txt{
+  font-size: 14px;
+  font-style: italic;
+  color: #F38BA8;
+}

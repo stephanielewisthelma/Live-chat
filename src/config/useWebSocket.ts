@@ -9,6 +9,7 @@ const useSocket = () => {
     const [socket, setSocket] = useState<Socket | null>(null);
     const [messages, setMessages] = useState<WSmessage[]>([]);
     const [user, setUser] = useState<JWT_User | null>(null);
+    const [typingUsers, setTypingUsers] = useState<string[]>(['John Wick']);
 
     useEffect(() => {
         const userSocket = io(SOCKET_URL);
@@ -30,6 +31,14 @@ const useSocket = () => {
             setMessages((current) => [...current, data]);
         });
 
+        userSocket.on("typing", (user)=>{
+            typingUsers.push(user);
+        });
+
+        userSocket.on("notTyping", (user)=>{
+            setTypingUsers(typingUsers.filter((typingUser)=> typingUser !== user));
+        })
+
         userSocket.on("disconnect", () => {
             console.log("Disconnected from WebSocket server");
         });
@@ -50,25 +59,15 @@ const useSocket = () => {
     const isUserTyping = ()=>{
         if(socket && user) {
             socket.emit("typing", user.name);
-
+            
             setTimeout(() => {
                 socket.emit("notTyping", user.name);
             }, 3000);
         }
     };
 
-    // const handleTyping = () => {
-    //     socket.emit("typing", room, user?.name);
 
-    //     clearTimeout((window as any).typingTimeout);
-
-    //     (window as any).typingTimeout
-    //      = setTimeout(() => {
-    //       socket.emit("stopTyping", room, username);
-    //     }, 2000); // Stop typing after 2 seconds of inactivity
-    //   };
-
-    return { messages, sendMessage, isUserTyping };
+    return { messages, sendMessage, isUserTyping, typingUsers };
 };
 
 export default useSocket;
