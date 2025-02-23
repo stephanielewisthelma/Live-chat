@@ -102,7 +102,7 @@ const ChatRoom = () => {
               value={msgInput}
               onChange={(e)=>{
                 setMsgInput(e.target.value);
-                isUserTyping()
+                isUserTyping();
               }} ></textarea>
 
               <button className="send-msg-butn" onClick={handleMessage}>

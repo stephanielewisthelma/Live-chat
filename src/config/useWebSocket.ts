@@ -9,7 +9,7 @@ const useSocket = () => {
     const [socket, setSocket] = useState<Socket | null>(null);
     const [messages, setMessages] = useState<WSmessage[]>([]);
     const [user, setUser] = useState<JWT_User | null>(null);
-    const [typingUsers, setTypingUsers] = useState<string[]>(['John Wick']);
+    const [typingUsers, setTypingUsers] = useState<string[]>([]);
 
     useEffect(() => {
         const userSocket = io(SOCKET_URL);
@@ -32,7 +32,7 @@ const useSocket = () => {
         });
 
         userSocket.on("typing", (user)=>{
-            typingUsers.push(user);
+            typingUsers.includes(user)? typingUsers : setTypingUsers((users)=> [...users, user]);
         });
 
         userSocket.on("notTyping", (user)=>{
