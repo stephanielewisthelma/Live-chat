@@ -13,6 +13,10 @@ const ChatBubble = ({userId, data}: Props) => {
         <h4> {data.sender.name} </h4>
 
         <p> {data.message} </p>
+
+        <div className="time-stamp">
+          <p> {data.time} </p>
+        </div>
       </div>
     </>
   )

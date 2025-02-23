@@ -6,13 +6,14 @@ import { FiSend } from "react-icons/fi";
 import { jwtDecode } from "jwt-decode";
 
 const ChatRoom = () => {
-  const {messages, sendMessage, isUserTyping, typingUsers} = useSocket();
+  const {messages, sendMessage, isUserTyping, typingUsers, userList} = useSocket();
   const [msgInput, setMsgInput] = useState("");
   const [user, setUser] = useState<JWT_User>(JWT_User_null);
 
   const messageData: WSmessage = {
     message: msgInput,
-    sender: user
+    sender: user,
+    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
   }  
   
   useEffect(()=>{
@@ -28,6 +29,17 @@ const ChatRoom = () => {
     if(msgInput !== '') {
       sendMessage(room, messageData);
       setMsgInput('');
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (!e.shiftKey && e.key === "Enter") {
+      e.preventDefault();
+
+      if(msgInput !== '') {
+        sendMessage(room, messageData);
+        setMsgInput('');
+      }
     }
   };
 
@@ -103,7 +115,8 @@ const ChatRoom = () => {
               onChange={(e)=>{
                 setMsgInput(e.target.value);
                 isUserTyping();
-              }} ></textarea>
+              }}
+              onKeyDown={handleKeyDown} ></textarea>
 
               <button className="send-msg-butn" onClick={handleMessage}>
                 <FiSend className="send-icon"/>

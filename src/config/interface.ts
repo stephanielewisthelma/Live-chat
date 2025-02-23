@@ -40,4 +40,11 @@ export interface CreateUser {
 export interface WSmessage {
   message: string;
   sender: JWT_User;
+  time: string;
+}
+
+
+export interface WS_User {
+  socketId: string;
+  user: JWT_User
 }

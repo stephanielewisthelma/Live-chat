@@ -1,7 +1,7 @@
 import { jwtDecode } from "jwt-decode";
 import { useEffect, useState } from "react";
 import { io, Socket } from "socket.io-client";
-import { JWT_User, room, WSmessage } from "./interface";
+import { JWT_User, room, WS_User, WSmessage } from "./interface";
 
 const SOCKET_URL = "http://localhost:8000";
 
@@ -10,6 +10,7 @@ const useSocket = () => {
     const [messages, setMessages] = useState<WSmessage[]>([]);
     const [user, setUser] = useState<JWT_User | null>(null);
     const [typingUsers, setTypingUsers] = useState<string[]>([]);
+    const [userList, setUserList] = useState<WS_User[]>([]);
 
     useEffect(() => {
         const userSocket = io(SOCKET_URL);
@@ -23,12 +24,16 @@ const useSocket = () => {
         userSocket.on("connect", () => {
             console.log("Connected to WebSocket server");
 
-            userSocket.emit("join-room", room);
+            userSocket.emit("join-room", room, user);
         });
 
+        userSocket.on("joined-users", (data: WS_User[])=>{
+            setUserList(data);
+        });
 
         userSocket.on("message", (data: WSmessage) => {
             setMessages((current) => [...current, data]);
+            console.log(data.time);
         });
 
         userSocket.on("typing", (user)=>{
@@ -52,7 +57,7 @@ const useSocket = () => {
 
     const sendMessage = (room: string, data: WSmessage) => {
         if (socket) {
-            socket.emit("message", room, data.message, data.sender);
+            socket.emit("message", room, data.message, data.sender, data.time);
         }
     };
 
@@ -67,7 +72,7 @@ const useSocket = () => {
     };
 
 
-    return { messages, sendMessage, isUserTyping, typingUsers };
+    return { messages, sendMessage, isUserTyping, typingUsers, userList };
 };
 
 export default useSocket;
