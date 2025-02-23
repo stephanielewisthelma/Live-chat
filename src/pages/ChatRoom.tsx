@@ -3,7 +3,7 @@ import ChatBubble from "../components/ChatBubble";
 import { JWT_User, JWT_User_null, room, WSmessage } from "../config/interface";
 import { FiSend } from "react-icons/fi";
 import { jwtDecode } from "jwt-decode";
-import useSocket from "../config/useWebSocket";
+import useSocket from "../config/useWebSocket.ts";
 
 const ChatRoom = () => {
   const {messages, sendMessage, isUserTyping, typingUsers, userList} = useSocket();
@@ -66,7 +66,7 @@ const ChatRoom = () => {
                     <div className="participant-wrapper" key={index}>
                       <div className="participant-image"></div>
                       <div className="participant-info-wrapper">
-                        <h4> {connectedUser.socketId} </h4>
+                        <h4> {connectedUser.user.name} </h4>
                         <p> online </p>
                       </div>
                     </div>

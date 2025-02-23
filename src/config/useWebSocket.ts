@@ -14,23 +14,21 @@ const useSocket = () => {
 
     
     useEffect(() => {
-        const getUser = localStorage.getItem('liveChatToken');
-        if(getUser) {
-            const userInfo = jwtDecode(getUser) as JWT_User;
-            setCurrentUser(userInfo);
-        }else{alert("No user found")}
-
-
+        
         const userSocket = io(SOCKET_URL);
-
+        
         userSocket.on("connect", () => {
             console.log("Connected to WebSocket server");
-            userSocket.emit("join-room", room, currentUser);
+            const getUser = localStorage.getItem('liveChatToken');
+            if(getUser) {
+                const userInfo = jwtDecode(getUser) as JWT_User;
+                setCurrentUser(userInfo);
+                userSocket.emit("join-room", room, userInfo);
+            }
         });
-
+        
         userSocket.on("joined-users", (data: WS_User[])=>{
             setUserList(data);
-            console.log(data);
         });
 
         userSocket.on("message", (data: WSmessage) => {

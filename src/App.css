@@ -271,7 +271,7 @@ p#alternative-link{
 .chat-message-div{
   width: 100%;
   height: fit-content;
-  padding: 10px 5px;
+  padding: 5px;
   display: flex;
   /* background-color: pink; */
 }
@@ -294,12 +294,10 @@ p#alternative-link{
   min-width: 120px;
   max-width: 400px;
   height: fit-content;
-  /* background-color: #141414; */
-  /* background-color: #403D52; */
   background-color: #2C2B3C;
   box-shadow: 0 0 5px rgba(211, 211, 211, 0.1);
   border-radius: 10px;
-  padding: 8px 30px 20px 15px;
+  padding: 5px 30px 16px 15px;
   display: flex;
   flex-direction: column;
   animation: appear 200ms 1 forwards linear;
