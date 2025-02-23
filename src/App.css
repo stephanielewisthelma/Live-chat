@@ -160,7 +160,7 @@ p#alternative-link{
   /* background-color: rebeccapurple; */
 }
 
-.logo-section > h3{
+.logo-section > h4{
   font-size: 22px;
 }
 
@@ -318,7 +318,7 @@ p#alternative-link{
 
 .chat-input-div{
   /* background-color: #D9E0EE; */
-  border: 1px solid;
+  border: 1px solid #2f4f4f;
   border-radius: 5px;
   display: flex;
   align-items: center;

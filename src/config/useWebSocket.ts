@@ -1,13 +1,13 @@
 import { jwtDecode } from "jwt-decode";
 import { useEffect, useState } from "react";
 import { io, Socket } from "socket.io-client";
-import { JWT_User } from "./interface";
+import { JWT_User, room, WSmessage } from "./interface";
 
 const SOCKET_URL = "http://localhost:8000";
 
 const useSocket = () => {
     const [socket, setSocket] = useState<Socket | null>(null);
-    const [messages, setMessages] = useState<string[]>([]);
+    const [messages, setMessages] = useState<WSmessage[]>([]);
     const [user, setUser] = useState<JWT_User | null>(null);
 
     useEffect(() => {
@@ -21,10 +21,13 @@ const useSocket = () => {
 
         userSocket.on("connect", () => {
             console.log("Connected to WebSocket server");
+
+            userSocket.emit("join-room", room);
         });
 
-        userSocket.on("message", (message: string) => {
-            setMessages((current) => [...current, message]);
+
+        userSocket.on("message", (data: WSmessage) => {
+            setMessages((current) => [...current, data]);
         });
 
         userSocket.on("disconnect", () => {
@@ -38,14 +41,34 @@ const useSocket = () => {
         };
     }, []);
 
-    const sendMessage = (message: string) => {
+    const sendMessage = (room: string, data: WSmessage) => {
         if (socket) {
-            const messageObj = `${user?.id}:~:${user?.name}:~:${message}`;
-            socket.emit("message", messageObj);
+            socket.emit("message", room, data.message, data.sender);
         }
     };
 
-    return { messages, sendMessage };
+    const isUserTyping = ()=>{
+        if(socket && user) {
+            socket.emit("typing", user.name);
+
+            setTimeout(() => {
+                socket.emit("notTyping", user.name);
+            }, 3000);
+        }
+    };
+
+    // const handleTyping = () => {
+    //     socket.emit("typing", room, user?.name);
+
+    //     clearTimeout((window as any).typingTimeout);
+
+    //     (window as any).typingTimeout
+    //      = setTimeout(() => {
+    //       socket.emit("stopTyping", room, username);
+    //     }, 2000); // Stop typing after 2 seconds of inactivity
+    //   };
+
+    return { messages, sendMessage, isUserTyping };
 };
 
 export default useSocket;

@@ -1,10 +1,25 @@
 export const URL = 'http://localhost:8000/api'
 
+export const room: string = "chatroom1";
+
+export enum Role {
+  USER,
+  ADMIN
+}
+
 export interface JWT_User {
   id: string;
   name: string;
-  role: 'USER' | 'ADMIN';
+  role: Role;
   iat: number;
+}
+
+
+export const JWT_User_null =  {
+  id: '',
+  name: '',
+  role: Role.USER,
+  iat: 0
 }
 
 
@@ -19,4 +34,10 @@ export interface CreateUser {
   name: string;
   email: string;
   password: string;
+}
+
+
+export interface WSmessage {
+  message: string;
+  sender: JWT_User;
 }
