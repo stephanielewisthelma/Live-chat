@@ -8,32 +8,33 @@ const SOCKET_URL = "http://localhost:8000";
 const useSocket = () => {
     const [socket, setSocket] = useState<Socket | null>(null);
     const [messages, setMessages] = useState<WSmessage[]>([]);
-    const [user, setUser] = useState<JWT_User | null>(null);
+    const [currentUser, setCurrentUser] = useState<JWT_User|null>(null);
     const [typingUsers, setTypingUsers] = useState<string[]>([]);
     const [userList, setUserList] = useState<WS_User[]>([]);
 
+    
     useEffect(() => {
-        const userSocket = io(SOCKET_URL);
-
         const getUser = localStorage.getItem('liveChatToken');
         if(getUser) {
-            const userInfo: JWT_User = jwtDecode(getUser);
-            setUser(userInfo);
-        }
+            const userInfo = jwtDecode(getUser) as JWT_User;
+            setCurrentUser(userInfo);
+        }else{alert("No user found")}
+
+
+        const userSocket = io(SOCKET_URL);
 
         userSocket.on("connect", () => {
             console.log("Connected to WebSocket server");
-
-            userSocket.emit("join-room", room, user);
+            userSocket.emit("join-room", room, currentUser);
         });
 
         userSocket.on("joined-users", (data: WS_User[])=>{
             setUserList(data);
+            console.log(data);
         });
 
         userSocket.on("message", (data: WSmessage) => {
             setMessages((current) => [...current, data]);
-            console.log(data.time);
         });
 
         userSocket.on("typing", (user)=>{
@@ -55,6 +56,7 @@ const useSocket = () => {
         };
     }, []);
 
+
     const sendMessage = (room: string, data: WSmessage) => {
         if (socket) {
             socket.emit("message", room, data.message, data.sender, data.time);
@@ -62,11 +64,11 @@ const useSocket = () => {
     };
 
     const isUserTyping = ()=>{
-        if(socket && user) {
-            socket.emit("typing", user.name);
+        if(socket && currentUser) {
+            socket.emit("typing", currentUser.name);
             
             setTimeout(() => {
-                socket.emit("notTyping", user.name);
+                socket.emit("notTyping", currentUser.name);
             }, 3000);
         }
     };

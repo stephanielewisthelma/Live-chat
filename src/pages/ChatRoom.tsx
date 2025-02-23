@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import useSocket from "../config/useWebSocket";
 import ChatBubble from "../components/ChatBubble";
 import { JWT_User, JWT_User_null, room, WSmessage } from "../config/interface";
 import { FiSend } from "react-icons/fi";
 import { jwtDecode } from "jwt-decode";
+import useSocket from "../config/useWebSocket";
 
 const ChatRoom = () => {
   const {messages, sendMessage, isUserTyping, typingUsers, userList} = useSocket();
@@ -59,21 +59,20 @@ const ChatRoom = () => {
 
             <div className="members-panel-bottom">
               <div className="list-of-participants">
-                <div className="participant-wrapper">
-                  <div className="participant-image"></div>
-                  <div className="participant-info-wrapper">
-                    <h4> John Wick </h4>
-                    <p> online </p>
-                  </div>
-                </div>
 
-                <div className="participant-wrapper">
-                  <div className="participant-image"></div>
-                  <div className="participant-info-wrapper">
-                    <h4> John Wick </h4>
-                    <p> online </p>
-                  </div>
-                </div>
+                {
+                  userList &&
+                  userList.map((connectedUser, index)=>(
+                    <div className="participant-wrapper" key={index}>
+                      <div className="participant-image"></div>
+                      <div className="participant-info-wrapper">
+                        <h4> {connectedUser.socketId} </h4>
+                        <p> online </p>
+                      </div>
+                    </div>
+                  ))
+                }
+
               </div>
             </div>
           </div>
