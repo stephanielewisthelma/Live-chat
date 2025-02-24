@@ -1,23 +1,25 @@
 import { useEffect, useState } from "react";
 import ChatBubble from "../components/ChatBubble";
-import { JWT_User, JWT_User_null, room, WSmessage } from "../config/interface";
+import { DB_Message, JWT_User, JWT_User_null, room, WSmessage } from "../config/interface";
 import { FiSend } from "react-icons/fi";
 import { jwtDecode } from "jwt-decode";
 import useSocket from "../config/useWebSocket.ts";
 import { CiSearch } from "react-icons/ci";
+import axios from "axios";
 const URL = "http://localhost:8000"
 
 const ChatRoom = () => {
-  const {messages, sendMessage, isUserTyping, typingUsers, userList} = useSocket();
+  const {sendMessage, isUserTyping, typingUsers, userList} = useSocket();
   const [msgInput, setMsgInput] = useState("");
   const [user, setUser] = useState<JWT_User>(JWT_User_null);
+  const [savedMessages, setSavedMessages] = useState<DB_Message[]>([]);
 
   const messageData: WSmessage = {
     message: msgInput,
     sender: user,
     time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-  }  
-  
+  }
+
   useEffect(()=>{
     const getToken = localStorage.getItem('liveChatToken');
     if(getToken) {
@@ -26,10 +28,19 @@ const ChatRoom = () => {
     }
   },[]);
   
+  const newMessage = {
+    userId: user.id,
+    text: msgInput
+  }
 
-  const handleMessage = ()=>{
+  const handleMessage = async ()=>{
     if(msgInput !== '') {
-      sendMessage(room, messageData);
+      await axios.post(`${URL}/api/messages/newMessage`, newMessage)
+      .then((response)=>{
+        setSavedMessages((message)=> [...message, response.data as DB_Message])
+        // sendMessage(room, messageData);
+        console.log(response.data);
+      })
       setMsgInput('');
     }
   };
@@ -86,13 +97,13 @@ const ChatRoom = () => {
 
             <div className="chat-area">
               {
-                messages.map((msgObject, index)=>(
+                savedMessages.map((msgObject, index)=>(
                   <div className="chat-message-div" key={index}
-                    style={{justifyContent: msgObject.sender.id === user?.id? 'end':'start'}} >
-                    {
+                    style={{justifyContent: msgObject.id === user?.id? 'end':'start'}} >
+                    {/* {
                       user &&
-                      <ChatBubble userId={user.id} data={msgObject} />
-                    }
+                      <ChatBubble user={user} data={msgObject} />
+                    } */}
                   </div>
                 ))
               }

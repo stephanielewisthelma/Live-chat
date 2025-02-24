@@ -2,14 +2,18 @@ export const URL = 'http://localhost:8000/api'
 
 export const room: string = "chatroom1";
 
-export const newMessage = {
-  userId: '',
-  text: ''
-}
 
 export enum Role {
   USER,
   ADMIN
+}
+
+export enum Colour {
+  Green,
+  Blue,
+  Red,
+  Pink,
+  Purple
 }
 
 export interface JWT_User {
@@ -46,6 +50,34 @@ export interface WSmessage {
   message: string;
   sender: JWT_User;
   time: string;
+}
+
+
+export interface DB_Message {
+  id: string;
+  text: string;
+  userId: string;
+  room: string;
+  edited: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  user: DB_User
+}
+
+
+export interface DB_User {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
+  name: string;
+  email: string;
+  password: string;
+  verified: boolean;
+  otp: string | null;
+  otpExpiry: Date | null;
+  colour: Colour;
+  image: string | null;
+  role: Role;
 }
 
 
