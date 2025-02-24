@@ -2,6 +2,11 @@ export const URL = 'http://localhost:8000/api'
 
 export const room: string = "chatroom1";
 
+export const newMessage = {
+  userId: '',
+  text: ''
+}
+
 export enum Role {
   USER,
   ADMIN
@@ -47,4 +52,10 @@ export interface WSmessage {
 export interface WS_User {
   socketId: string;
   user: JWT_User
+}
+
+
+export interface NewMessage {
+  userId: string;
+  text: string;
 }

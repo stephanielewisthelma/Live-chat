@@ -5,6 +5,7 @@ import { FiSend } from "react-icons/fi";
 import { jwtDecode } from "jwt-decode";
 import useSocket from "../config/useWebSocket.ts";
 import { CiSearch } from "react-icons/ci";
+const URL = "http://localhost:8000"
 
 const ChatRoom = () => {
   const {messages, sendMessage, isUserTyping, typingUsers, userList} = useSocket();
