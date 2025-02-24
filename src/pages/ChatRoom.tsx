@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import ChatBubble from "../components/ChatBubble";
-import { DB_Message, JWT_User, JWT_User_null, room, WSmessage } from "../config/interface";
+import { DB_Message, JWT_User, JWT_User_null, room } from "../config/interface";
 import { FiSend } from "react-icons/fi";
 import { jwtDecode } from "jwt-decode";
 import useSocket from "../config/useWebSocket.ts";
@@ -14,11 +14,6 @@ const ChatRoom = () => {
   const [user, setUser] = useState<JWT_User>(JWT_User_null);
   const [savedMessages, setSavedMessages] = useState<DB_Message[]>([]);
 
-  const messageData: WSmessage = {
-    message: msgInput,
-    sender: user,
-    time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-  }
 
   useEffect(()=>{
     const getToken = localStorage.getItem('liveChatToken');
@@ -38,19 +33,22 @@ const ChatRoom = () => {
       await axios.post(`${URL}/api/messages/newMessage`, newMessage)
       .then((response)=>{
         setSavedMessages((message)=> [...message, response.data as DB_Message])
-        // sendMessage(room, messageData);
-        console.log(response.data);
+        sendMessage(room, response.data);
       })
       setMsgInput('');
     }
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+  const handleKeyDown = async (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (!e.shiftKey && e.key === "Enter") {
       e.preventDefault();
 
       if(msgInput !== '') {
-        sendMessage(room, messageData);
+        await axios.post(`${URL}/api/messages/newMessage`, newMessage)
+        .then((response)=>{
+          setSavedMessages((message)=> [...message, response.data as DB_Message])
+          sendMessage(room, response.data);
+        })
         setMsgInput('');
       }
     }
@@ -100,10 +98,10 @@ const ChatRoom = () => {
                 savedMessages.map((msgObject, index)=>(
                   <div className="chat-message-div" key={index}
                     style={{justifyContent: msgObject.id === user?.id? 'end':'start'}} >
-                    {/* {
+                    {
                       user &&
                       <ChatBubble user={user} data={msgObject} />
-                    } */}
+                    }
                   </div>
                 ))
               }

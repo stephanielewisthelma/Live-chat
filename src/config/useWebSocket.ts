@@ -1,13 +1,13 @@
 import { jwtDecode } from "jwt-decode";
 import { useEffect, useState } from "react";
 import { io, Socket } from "socket.io-client";
-import { JWT_User, room, WS_User, WSmessage } from "./interface";
+import { DB_Message, JWT_User, room, WS_User, WSmessage } from "./interface";
 
 const SOCKET_URL = "http://localhost:8000";
 
 const useSocket = () => {
     const [socket, setSocket] = useState<Socket | null>(null);
-    const [messages, setMessages] = useState<WSmessage[]>([]);
+    const [messages, setMessages] = useState<DB_Message[]>([]);
     const [currentUser, setCurrentUser] = useState<JWT_User|null>(null);
     const [typingUsers, setTypingUsers] = useState<string[]>([]);
     const [typing, setTyping] = useState(false);
@@ -32,7 +32,7 @@ const useSocket = () => {
             setUserList(data);
         });
 
-        userSocket.on("message", (data: WSmessage) => {
+        userSocket.on("message", (data: DB_Message) => {
             setMessages((current) => [...current, data]);
         });
 
@@ -57,9 +57,9 @@ const useSocket = () => {
     }, []);
 
 
-    const sendMessage = (room: string, data: WSmessage) => {
+    const sendMessage = (room: string, data: DB_Message) => {
         if (socket) {
-            socket.emit("message", room, data.message, data.sender, data.time);
+            socket.emit("message", room, data);
         }
     };
 
