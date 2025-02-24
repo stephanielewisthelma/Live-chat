@@ -10,6 +10,7 @@ const useSocket = () => {
     const [messages, setMessages] = useState<WSmessage[]>([]);
     const [currentUser, setCurrentUser] = useState<JWT_User|null>(null);
     const [typingUsers, setTypingUsers] = useState<string[]>([]);
+    const [typing, setTyping] = useState(false);
     const [userList, setUserList] = useState<WS_User[]>([]);
 
     
@@ -36,7 +37,8 @@ const useSocket = () => {
         });
 
         userSocket.on("typing", (user)=>{
-            typingUsers.includes(user)? typingUsers : setTypingUsers((users)=> [...users, user]);
+            typingUsers.includes(user)? null : setTypingUsers((users)=> [...users, user]);
+            console.log(user);
         });
 
         userSocket.on("notTyping", (user)=>{
@@ -62,12 +64,14 @@ const useSocket = () => {
     };
 
     const isUserTyping = ()=>{
-        if(socket && currentUser) {
+        if(socket && currentUser && !typing) {
+            setTyping(true);
             socket.emit("typing", currentUser.name);
             
             setTimeout(() => {
+                setTyping(false);
                 socket.emit("notTyping", currentUser.name);
-            }, 3000);
+            }, 2000);
         }
     };
 
