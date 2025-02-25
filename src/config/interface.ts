@@ -20,6 +20,7 @@ export interface JWT_User {
   id: string;
   name: string;
   role: Role;
+  thumbnail: string;
   iat: number;
 }
 
@@ -28,6 +29,7 @@ export const JWT_User_null =  {
   id: '',
   name: '',
   role: Role.USER,
+  thumbnail: '',
   iat: 0
 }
 

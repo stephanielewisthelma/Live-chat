@@ -1,7 +1,7 @@
 import { jwtDecode } from "jwt-decode";
 import { useEffect, useState } from "react";
 import { io, Socket } from "socket.io-client";
-import { DB_Message, JWT_User, room, WS_User, WSmessage } from "./interface";
+import { DB_Message, JWT_User, room, WS_User } from "./interface";
 
 const SOCKET_URL = "http://localhost:8000";
 
@@ -38,7 +38,6 @@ const useSocket = () => {
 
         userSocket.on("typing", (user)=>{
             typingUsers.includes(user)? null : setTypingUsers((users)=> [...users, user]);
-            console.log(user);
         });
 
         userSocket.on("notTyping", (user)=>{
@@ -76,7 +75,7 @@ const useSocket = () => {
     };
 
 
-    return { messages, sendMessage, isUserTyping, typingUsers, userList };
+    return { messages, setMessages, sendMessage, isUserTyping, typingUsers, userList };
 };
 
 export default useSocket;

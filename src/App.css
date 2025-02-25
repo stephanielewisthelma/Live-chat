@@ -130,6 +130,7 @@ p#alternative-link{
 .chatroom-grid{
   width: 100%;
   height: 100vh;
+  max-height: 100vh;
   display: grid;
   grid-template-columns: 1fr 5fr;
   /* background-color: #141414; */
@@ -254,6 +255,9 @@ p#alternative-link{
   border: 1px solid #2f4f4f;
   background-color: #1E1E2E;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .participant-info-wrapper{
@@ -291,9 +295,32 @@ p#alternative-link{
   padding: 50px 25px 20px;
   display: grid;
   grid-template-columns: 1fr;
-  grid-template-rows: 1fr 60px ;
+  grid-template-rows: 82vh 60px ;
   row-gap: 10px;
 }
+
+
+.chat-area{
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  /* background-color: #2f4f4f; */
+}
+
+.chat-area::-webkit-scrollbar{
+  width: 3px;
+  scroll-behavior: smooth;
+  /* background-color: #2C2B3C; */
+}
+
+.chat-messages-wrapper{
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 30px;
+}
+
 
 .chat-message-div{
   width: 100%;
@@ -302,13 +329,6 @@ p#alternative-link{
   display: flex;
   /* background-color: pink; */
 }
-
-.chat-area{
-  display: flex;
-  flex-direction: column;
-}
-
-
 
 
 
@@ -327,7 +347,7 @@ p#alternative-link{
   border-top-left-radius: 15px;
   border-top-right-radius: 15px;
   border-bottom-left-radius: 15px;
-  padding: 5px 30px 16px 15px;
+  padding: 5px 30px 18px 15px;
   display: flex;
   flex-direction: column;
   animation: appear 200ms 1 forwards linear;

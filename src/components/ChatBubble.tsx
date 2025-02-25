@@ -9,11 +9,10 @@ const ChatBubble = ({user, data}: Props) => {
   return (
     <>
       <div className="bubble-wrap"
-        style={{backgroundColor: data.id === user.id? '#403D52':'#2C2B3C',
-          borderBottomRightRadius: data.id === user.id? '':'10px',
-          borderBottomLeftRadius: data.id === user.id? '':'0'
+        style={{borderBottomRightRadius: data.user.id === user.id? '':'10px',
+          borderBottomLeftRadius: data.user.id === user.id? '':'0'
         }}>
-        <h4> {data.user.name} </h4>
+        <h4> {data.user.id === user.id? 'You' : data.user.name} </h4>
 
         <p> {data.text} </p>
 
