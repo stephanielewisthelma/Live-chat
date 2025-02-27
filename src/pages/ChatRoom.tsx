@@ -5,6 +5,10 @@ import { FiSend } from "react-icons/fi";
 import { jwtDecode } from "jwt-decode";
 import useSocket from "../config/useWebSocket.ts";
 import { CiSearch } from "react-icons/ci";
+import { RiSettings3Line } from "react-icons/ri";
+import { FiUser } from "react-icons/fi";
+import { HiOutlineLogout } from "react-icons/hi";
+import { SlOptionsVertical } from "react-icons/sl";
 import axios from "axios";
 const URL = "http://localhost:8000"
 
@@ -12,6 +16,7 @@ const ChatRoom = () => {
   const {sendMessage, isUserTyping, typingUsers, userList, messages, setMessages} = useSocket();
   const [msgInput, setMsgInput] = useState("");
   const [user, setUser] = useState<JWT_User>(JWT_User_null);
+  const [dropDown, setDropDown] = useState(false);
 
 
   useEffect(()=>{
@@ -100,34 +105,61 @@ const ChatRoom = () => {
 
         <div className="chats-display">
 
-          <div className="chat-area">
-          <div className="chat-messages-wrapper">
-            {
-              messages.map((msgObject, index)=>(
-                <div className="chat-message-div" key={index}
-                  style={{justifyContent: msgObject.user.id === user?.id? 'end':'start'}} >
-                  {
-                    user &&
-                    <ChatBubble user={user} data={msgObject} />
-                  }
-                </div>
-              ))
-            }
-            <div className="users-typing">
-              {
-                typingUsers &&
-                typingUsers.length <= 1 ?
-                typingUsers.map((user, index)=>(
-                  <p id="users-typing-txt" key={index}>
-                    {user} is tying ...
-                  </p>
-                ))
-                :
-                <p id="users-typing-txt">
-                  { `${typingUsers[0]} and others are typing ...` }
-                </p>
-              }
+          <div className="chat-area-top-bar">
+            <div className="chatroom-info">
+              <h4>General Chatroom</h4>
+              <p>{userList.length} 
+                {userList.length === 1 && " member online"} 
+                {userList.length < 1 || userList.length > 1 && " members online"}
+              </p>
             </div>
+            <div className="top-bar-options">
+              <SlOptionsVertical id="settings-icon" />
+            </div>
+          </div>
+          <div className="top-bar-drop-down">
+            <div className="top-bar-drop-down-option">
+              <FiUser id="settings-icon" />
+              <p>Profile</p>
+            </div>
+            <div className="top-bar-drop-down-option">
+              <RiSettings3Line id="settings-icon"/>
+              <p>Settings</p>
+            </div>
+            <div className="top-bar-drop-down-option">
+              <HiOutlineLogout id="settings-icon"/>
+              <p style={{color: 'red'}}>Logout</p>
+            </div>
+          </div>
+
+          <div className="chat-area">
+            <div className="chat-messages-wrapper">
+              {
+                messages.map((msgObject, index)=>(
+                  <div className="chat-message-div" key={index}
+                    style={{justifyContent: msgObject.user.id === user?.id? 'end':'start'}} >
+                    {
+                      user &&
+                      <ChatBubble user={user} data={msgObject} />
+                    }
+                  </div>
+                ))
+              }
+              <div className="users-typing">
+                {
+                  typingUsers &&
+                  typingUsers.length <= 1 ?
+                  typingUsers.map((user, index)=>(
+                    <p id="users-typing-txt" key={index}>
+                      {user} is tying ...
+                    </p>
+                  ))
+                  :
+                  <p id="users-typing-txt">
+                    { `${typingUsers[0]} and others are typing ...` }
+                  </p>
+                }
+              </div>
             </div>
           </div>
 
