@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ChatBubble from "../components/ChatBubble";
 import { DB_Message, JWT_User, JWT_User_null, room } from "../config/interface";
 import { FiSend } from "react-icons/fi";
@@ -18,6 +18,11 @@ const ChatRoom = () => {
   const [user, setUser] = useState<JWT_User>(JWT_User_null);
   const [dropDown, setDropDown] = useState(false);
   const [bubbledropDown, setBubbleDropDown] = useState<DB_Message|null>(null);
+  const chatRef = useRef<HTMLDivElement|null>(null);
+  
+  useEffect(()=>{
+      chatRef.current?.scrollIntoView({behavior:'smooth'});
+  },[messages])
 
 
   useEffect(()=>{
@@ -26,7 +31,7 @@ const ChatRoom = () => {
       const currentUser:JWT_User = jwtDecode(getToken);
       setUser(currentUser);
     }
-  },[]);
+  },[messages]);
 
   useEffect(()=>{
     const getMessages = async ()=>{
@@ -113,7 +118,7 @@ const ChatRoom = () => {
           <div className="chat-area-top-bar">
             <div className="chatroom-info">
               <h4>General Chatroom</h4>
-              <p>{userList.length} 
+              <p>{userList.length >= 1 && userList.length} 
                 {userList.length === 1 && " member online"} 
                 {userList.length < 1 || userList.length > 1 && " members online"}
               </p>
@@ -167,6 +172,7 @@ const ChatRoom = () => {
                 }
               </div>
             </div>
+            <div className="auto-scroll-ref" ref={chatRef}></div>
           </div>
 
           <div className="chat-input-div">

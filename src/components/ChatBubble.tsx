@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { DB_Message, DB_Null_Message, JWT_User } from "../config/interface";
 import { CiMenuKebab } from "react-icons/ci";
 
@@ -10,7 +9,6 @@ interface Props {
 }
 
 const ChatBubble = ({user, data, bubbbleDropdown, currentBubble}: Props) => {
-  // const [dropDown, setDropDown] = useState<DB_Message|null>(null);
 
   return (
     <>
