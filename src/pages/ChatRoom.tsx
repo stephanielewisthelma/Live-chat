@@ -17,6 +17,7 @@ const ChatRoom = () => {
   const [msgInput, setMsgInput] = useState("");
   const [user, setUser] = useState<JWT_User>(JWT_User_null);
   const [dropDown, setDropDown] = useState(false);
+  const [bubbledropDown, setBubbleDropDown] = useState<DB_Message|null>(null);
 
 
   useEffect(()=>{
@@ -36,6 +37,10 @@ const ChatRoom = () => {
     };
     getMessages();
   },[]);
+
+  const handleBubble = (data: DB_Message)=>{
+    setBubbleDropDown(data);
+  }
   
   const newMessage = {
     userId: user.id,
@@ -113,20 +118,21 @@ const ChatRoom = () => {
                 {userList.length < 1 || userList.length > 1 && " members online"}
               </p>
             </div>
-            <div className="top-bar-options">
+            <div className="top-bar-options" onClick={()=> setDropDown(!dropDown)}>
               <SlOptionsVertical id="settings-icon" />
             </div>
           </div>
-          <div className="top-bar-drop-down">
-            <div className="top-bar-drop-down-option">
+
+          <div className={`top-bar-drop-down`} style={{display: dropDown? 'flex':'none'}}>
+            <div className="top-bar-drop-down-option" onClick={()=> setDropDown(false)}>
               <FiUser id="settings-icon" />
               <p>Profile</p>
             </div>
-            <div className="top-bar-drop-down-option">
+            <div className="top-bar-drop-down-option" onClick={()=> setDropDown(false)}>
               <RiSettings3Line id="settings-icon"/>
               <p>Settings</p>
             </div>
-            <div className="top-bar-drop-down-option">
+            <div className="top-bar-drop-down-option" onClick={()=> setDropDown(false)}>
               <HiOutlineLogout id="settings-icon"/>
               <p style={{color: 'red'}}>Logout</p>
             </div>
@@ -140,7 +146,7 @@ const ChatRoom = () => {
                     style={{justifyContent: msgObject.user.id === user?.id? 'end':'start'}} >
                     {
                       user &&
-                      <ChatBubble user={user} data={msgObject} />
+                      <ChatBubble user={user} data={msgObject} bubbbleDropdown={handleBubble} currentBubble={bubbledropDown!} />
                     }
                   </div>
                 ))

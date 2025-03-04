@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { DB_Message, JWT_User } from "../config/interface";
+import { DB_Message, DB_Null_Message, JWT_User } from "../config/interface";
 import { CiMenuKebab } from "react-icons/ci";
 
 interface Props {
   user: JWT_User;
-  data: DB_Message
+  data: DB_Message;
+  bubbbleDropdown: (data: DB_Message)=>void;
+  currentBubble: DB_Message;
 }
 
-const ChatBubble = ({user, data}: Props) => {
-  const [dropDown, setDropDown] = useState(false);
+const ChatBubble = ({user, data, bubbbleDropdown, currentBubble}: Props) => {
+  // const [dropDown, setDropDown] = useState<DB_Message|null>(null);
 
   return (
     <>
@@ -20,21 +22,21 @@ const ChatBubble = ({user, data}: Props) => {
 
         <p> {data.text} </p>
 
-        <div className="bubble-options" onClick={()=> setDropDown(!dropDown)}>
+        <div className="bubble-options" onClick={()=> bubbbleDropdown(data)}>
           <CiMenuKebab />
         </div>
 
-        <div className={`bubble-dropdown ${dropDown ? 'bubb-appear': 'bubb-disappear'}`}>
-          <div className="bubble-dropdown-option" onClick={()=> setDropDown(false)}>
+        <div className={`bubble-dropdown ${currentBubble?.id === data.id? 'bubb-appear': 'bubb-disappear'}`}>
+          <div className="bubble-dropdown-option" onClick={()=> bubbbleDropdown(DB_Null_Message)}>
             <p>Edit</p>
           </div>
-          <div className="bubble-dropdown-option" onClick={()=> setDropDown(false)}>
+          <div className="bubble-dropdown-option" onClick={()=> bubbbleDropdown(DB_Null_Message)}>
             <p>Delete</p>
           </div>
         </div>
 
         <div className="time-stamp">
-          <p> {new Date(data.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} </p>
+          <p> {new Date(data.createdAt!).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} </p>
         </div>
       </div>
     </>

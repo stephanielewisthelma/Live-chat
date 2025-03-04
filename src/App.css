@@ -370,11 +370,16 @@ p#alternative-link{
   gap: 5px;
 }
 
+@keyframes appear {
+  from { opacity: 0; scale: 0.7; }
+  to { opacity: 1; scale: 1; }
+}
+
 .top-bar-drop-down-option{
   width: 100%;
   height: 40px;
   border-radius: 10px;
-  background-color: #2C2B3C;
+  /* background-color: #2C2B3C; */
   display: flex;
   align-items: center;
   gap: 8px;

@@ -61,16 +61,16 @@ export interface DB_Message {
   userId: string;
   room: string;
   edited: boolean;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: Date | null;
+  updatedAt: Date | null;
   user: DB_User
 }
 
 
 export interface DB_User {
   id: string;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: Date | null;
+  updatedAt: Date | null;
   name: string;
   email: string;
   password: string;
@@ -92,4 +92,32 @@ export interface WS_User {
 export interface NewMessage {
   userId: string;
   text: string;
+}
+
+
+export const DB_Null_User = {
+  id: '',
+  createdAt: null,
+  updatedAt: null,
+  name: '',
+  email: '',
+  password: '',
+  verified: false,
+  otp: null,
+  otpExpiry: null,
+  colour: Colour.Blue,
+  image: null,
+  role: Role.USER
+}
+
+
+export const DB_Null_Message = {
+  id: '',
+  text: '',
+  userId: '',
+  room: '',
+  edited: false,
+  createdAt: null,
+  updatedAt: null,
+  user: DB_Null_User
 }
