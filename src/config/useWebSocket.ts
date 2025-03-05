@@ -44,6 +44,10 @@ const useSocket = () => {
             setTypingUsers(typingUsers.filter((typingUser)=> typingUser !== user));
         })
 
+        userSocket.on("deleted-Message", (id)=>{
+            setMessages((current)=> current.filter((message)=> message.id !== id));
+        })
+
         userSocket.on("disconnect", () => {
             console.log("Disconnected from WebSocket server");
         });
@@ -74,10 +78,14 @@ const useSocket = () => {
         }
     };
 
-    const deleteMessage = ()=>{};
+    const deleteMessage = (id: string)=>{
+        if(socket) {
+            socket.emit("delete-Message", room, id);
+        }
+    };
 
 
-    return { messages, setMessages, sendMessage, isUserTyping, typingUsers, userList };
+    return { messages, setMessages, sendMessage, isUserTyping, typingUsers, userList, deleteMessage };
 };
 
 export default useSocket;

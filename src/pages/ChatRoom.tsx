@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import ChatBubble from "../components/ChatBubble";
-import { DB_Message, JWT_User, JWT_User_null, room } from "../config/interface";
+import { DB_Message, DB_Null_Message, JWT_User, JWT_User_null, room } from "../config/interface";
 import { FiSend } from "react-icons/fi";
 import { jwtDecode } from "jwt-decode";
 import useSocket from "../config/useWebSocket.ts";
@@ -13,7 +13,7 @@ import axios from "axios";
 const URL = "http://localhost:8000"
 
 const ChatRoom = () => {
-  const {sendMessage, isUserTyping, typingUsers, userList, messages, setMessages} = useSocket();
+  const {sendMessage, isUserTyping, typingUsers, userList, messages, setMessages, deleteMessage} = useSocket();
   const [msgInput, setMsgInput] = useState("");
   const [user, setUser] = useState<JWT_User>(JWT_User_null);
   const [dropDown, setDropDown] = useState(false);
@@ -46,6 +46,14 @@ const ChatRoom = () => {
   const handleBubble = (data: DB_Message)=>{
     setBubbleDropDown(data);
   }
+
+  const handleDelete = async (id: string)=>{
+    await axios.delete(`${URL}/api/messages/delete/${id}`)
+    .then(()=>{
+      setBubbleDropDown(DB_Null_Message);
+      deleteMessage(id);
+    })
+  };
   
   const newMessage = {
     userId: user.id,
@@ -151,7 +159,9 @@ const ChatRoom = () => {
                     style={{justifyContent: msgObject.user.id === user?.id? 'end':'start'}} >
                     {
                       user &&
-                      <ChatBubble user={user} data={msgObject} bubbbleDropdown={handleBubble} currentBubble={bubbledropDown!} />
+                      <ChatBubble user={user} data={msgObject} bubbbleDropdown={handleBubble} 
+                        currentBubble={bubbledropDown!} deleteMsg={handleDelete}
+                      />
                     }
                   </div>
                 ))
