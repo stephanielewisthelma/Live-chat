@@ -74,6 +74,8 @@ const useSocket = () => {
         }
     };
 
+    const deleteMessage = ()=>{};
+
 
     return { messages, setMessages, sendMessage, isUserTyping, typingUsers, userList };
 };

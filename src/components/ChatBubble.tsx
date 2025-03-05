@@ -20,7 +20,13 @@ const ChatBubble = ({user, data, bubbbleDropdown, currentBubble}: Props) => {
 
         <p> {data.text} </p>
 
-        <div className="bubble-options" onClick={()=> bubbbleDropdown(data)}>
+        <div className="bubble-options" onClick={()=>{
+          if(currentBubble?.id === data.id) {
+            bubbbleDropdown(DB_Null_Message);
+          }else{
+            bubbbleDropdown(data);
+          }
+        }}>
           <CiMenuKebab />
         </div>
 
