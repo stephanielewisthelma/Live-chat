@@ -121,7 +121,12 @@ const ChatRoom = () => {
           </div>
         </div>
 
-        <div className="chats-display">
+        <div className="chats-display" onClick={()=>{
+          if(bubbledropDown && bubbledropDown.id.length > 1){
+            setBubbleDropDown(null);
+          }
+          if(dropDown) { setDropDown(false); }
+        }}>
 
           <div className="chat-area-top-bar">
             <div className="chatroom-info">

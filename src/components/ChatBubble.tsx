@@ -22,15 +22,18 @@ const ChatBubble = ({user, data, bubbbleDropdown, currentBubble, deleteMsg}: Pro
 
         <p> {data.text} </p>
 
-        <div className="bubble-options" onClick={()=>{
-          if(currentBubble?.id === data.id) {
-            bubbbleDropdown(DB_Null_Message);
-          }else{
-            bubbbleDropdown(data);
-          }
-        }}>
-          <CiMenuKebab />
-        </div>
+        {
+          data.userId === user.id &&
+          <div className="bubble-options" onClick={()=>{
+            if(currentBubble?.id === data.id) {
+              bubbbleDropdown(DB_Null_Message);
+            }else{
+              bubbbleDropdown(data);
+            }
+          }}>
+            <CiMenuKebab />
+          </div>
+        }
 
         <div className={`bubble-dropdown ${currentBubble?.id === data.id? 'bubb-appear': 'bubb-disappear'}`}>
 
