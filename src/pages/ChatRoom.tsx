@@ -142,17 +142,21 @@ const ChatRoom = () => {
           </div>
 
           <div className={`top-bar-drop-down`} style={{display: dropDown? 'flex':'none'}}>
-            <div className="top-bar-drop-down-option" onClick={()=> setDropDown(false)}>
-              <FiUser id="settings-icon" />
-              <p>Profile</p>
+            <div className="upper-dropdown">
+              <div className="top-bar-drop-down-option" onClick={()=> setDropDown(false)}>
+                <FiUser id="settings-icon" />
+                <p>Profile</p>
+              </div>
+              <div className="top-bar-drop-down-option" onClick={()=> setDropDown(false)}>
+                <RiSettings3Line id="settings-icon"/>
+                <p>Settings</p>
+              </div>
             </div>
-            <div className="top-bar-drop-down-option" onClick={()=> setDropDown(false)}>
-              <RiSettings3Line id="settings-icon"/>
-              <p>Settings</p>
-            </div>
-            <div className="top-bar-drop-down-option" onClick={()=> setDropDown(false)}>
-              <HiOutlineLogout id="settings-icon"/>
-              <p style={{color: 'red'}}>Logout</p>
+            <div className="lower-dropdown">
+              <div className="top-bar-drop-down-option top-bar-drop-down-option2" onClick={()=> setDropDown(false)}>
+                <HiOutlineLogout id="settings-icon"/>
+                <p>Logout</p>
+              </div>
             </div>
           </div>
 

@@ -132,7 +132,7 @@ p#alternative-link{
   height: 100vh;
   max-height: 100vh;
   display: grid;
-  grid-template-columns: 1fr 5fr;
+  grid-template-columns: 250px 1fr;
   /* background-color: #141414; */
   background-color: #1E1E2E;
 }
@@ -168,7 +168,7 @@ p#alternative-link{
 
 
 .search-bar{
-  width: 90%;
+  width: 97%;
   height: 40px;
   display: flex;
   align-items: center;
@@ -292,7 +292,7 @@ p#alternative-link{
 
 
 .chats-display{
-  padding: 50px 25px 20px;
+  padding: 50px 20px 20px;
   display: grid;
   grid-template-columns: 1fr;
   grid-template-rows: 82vh 60px ;
@@ -355,9 +355,9 @@ p#alternative-link{
 }
 
 .top-bar-drop-down{
-  width: 250px;
+  width: 240px;
   height: fit-content;
-  padding: 10px;
+  padding: 10px 0;
   position: absolute;
   right: 0;
   top: 50px;
@@ -375,10 +375,24 @@ p#alternative-link{
   to { opacity: 1; scale: 1; }
 }
 
+.upper-dropdown{
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lower-dropdown{
+  width: 100%;
+  height: fit-content;
+  border-top: 1px solid #403D52;
+}
+
 .top-bar-drop-down-option{
   width: 100%;
   height: 40px;
-  border-radius: 10px;
+  /* border-radius: 10px; */
   /* background-color: #2C2B3C; */
   display: flex;
   align-items: center;
@@ -394,6 +408,11 @@ p#alternative-link{
 .top-bar-drop-down-option:hover{
   transition: 200ms;
   background-color: #403D52;
+}
+
+.top-bar-drop-down-option2:hover{
+  transition: 200ms;
+  background-color: #800000;
 }
 
 
@@ -429,7 +448,7 @@ p#alternative-link{
 .chat-message-div{
   width: 100%;
   height: fit-content;
-  padding: 4px;
+  padding: 2px 0;
   display: flex;
   /* background-color: pink; */
 }
@@ -622,4 +641,28 @@ p#users-typing-txt{
   font-size: 14px;
   font-style: italic;
   color: #F38BA8;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* RESPONSIVENESS */
+
+@media screen and (max-width: 899px) {
+  .chatroom-grid{
+    grid-template-columns: 1fr;
+  }
+  .members-panel{
+    display: none;
+  }
+  .chat-area-top-bar{
+    padding: 0 20px;
+  }
 }
