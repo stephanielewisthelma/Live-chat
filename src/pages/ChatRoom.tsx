@@ -10,10 +10,12 @@ import { FiUser } from "react-icons/fi";
 import { HiOutlineLogout } from "react-icons/hi";
 import { SlOptionsVertical } from "react-icons/sl";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 const URL = "http://localhost:8000"
 
 const ChatRoom = () => {
   const {sendMessage, isUserTyping, typingUsers, userList, messages, setMessages, deleteMessage} = useSocket();
+  const navigate = useNavigate();
   const [msgInput, setMsgInput] = useState("");
   const [user, setUser] = useState<JWT_User>(JWT_User_null);
   const [dropDown, setDropDown] = useState(false);
@@ -30,8 +32,8 @@ const ChatRoom = () => {
     if(getToken) {
       const currentUser:JWT_User = jwtDecode(getToken);
       setUser(currentUser);
-    }
-  },[messages]);
+    }else{ navigate('/login') }
+  },[]);
 
   useEffect(()=>{
     const getMessages = async ()=>{
@@ -82,6 +84,11 @@ const ChatRoom = () => {
         setMsgInput('');
       }
     }
+  };
+
+  const handleLogout = ()=>{
+    localStorage.removeItem('liveChatToken');
+    navigate('/login');
   };
 
   return (
@@ -153,7 +160,7 @@ const ChatRoom = () => {
               </div>
             </div>
             <div className="lower-dropdown">
-              <div className="top-bar-drop-down-option top-bar-drop-down-option2" onClick={()=> setDropDown(false)}>
+              <div className="top-bar-drop-down-option top-bar-drop-down-option2" onClick={()=> handleLogout()}>
                 <HiOutlineLogout id="settings-icon"/>
                 <p>Logout</p>
               </div>
