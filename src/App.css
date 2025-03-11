@@ -501,6 +501,20 @@ p#alternative-link{
   color: gray;
 }
 
+.is-edited{
+  min-width: fit-content;
+  height: fit-content;
+  display: flex;
+  position: absolute;
+  bottom: 3px;
+}
+
+.is-edited > p{
+  font-size: 10px;
+  font-style: italic;
+  color: gray;
+}
+
 
 .bubble-options{
   width: 18px;

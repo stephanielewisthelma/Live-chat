@@ -8,9 +8,10 @@ interface Props {
   bubbbleDropdown: (data: DB_Message)=>void;
   currentBubble: DB_Message;
   deleteMsg: (id: string)=>void;
+  editMsg: (id: string, msg: string)=>void;
 }
 
-const ChatBubble = ({user, data, bubbbleDropdown, currentBubble, deleteMsg}: Props) => {
+const ChatBubble = ({user, data, bubbbleDropdown, currentBubble, deleteMsg, editMsg}: Props) => {
 
   return (
     <>
@@ -37,17 +38,22 @@ const ChatBubble = ({user, data, bubbbleDropdown, currentBubble, deleteMsg}: Pro
 
         <div className={`bubble-dropdown ${currentBubble?.id === data.id? 'bubb-appear': 'bubb-disappear'}`}>
 
-          <div className="bubble-dropdown-option" onClick={()=> bubbbleDropdown(DB_Null_Message)}>
+          <div className="bubble-dropdown-option" onClick={()=>{ editMsg(data.id, data.text); }}>
             <p>Edit</p>
           </div>
 
-          <div className="bubble-dropdown-option" onClick={async()=>{
-            deleteMsg(data.id);
-          }}>
+          <div className="bubble-dropdown-option" onClick={async()=>{ deleteMsg(data.id); }}>
             <p>Delete</p>
           </div>
 
         </div>
+
+        {
+          data.edited?
+          <div className="is-edited"><p>Edited</p></div>
+          :
+          <div className="is-edited"></div>
+        }
 
         <div className="time-stamp">
           <p> {new Date(data.createdAt!).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} </p>

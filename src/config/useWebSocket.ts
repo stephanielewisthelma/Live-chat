@@ -44,6 +44,10 @@ const useSocket = () => {
             setTypingUsers(typingUsers.filter((typingUser)=> typingUser !== user));
         })
 
+        userSocket.on("edited-message", (msg: DB_Message)=>{
+            setMessages((current)=> current.map((message)=> message.id === msg.id? {...message, text: msg.text, edited: msg.edited}: message ));
+        })
+
         userSocket.on("deleted-Message", (id)=>{
             setMessages((current)=> current.filter((message)=> message.id !== id));
         })
@@ -84,8 +88,14 @@ const useSocket = () => {
         }
     };
 
+    const editMessage = (message: DB_Message)=>{
+        if(socket) {
+            socket.emit("edit-message", room, message);
+        }
+    };
 
-    return { messages, setMessages, sendMessage, isUserTyping, typingUsers, userList, deleteMessage };
+
+    return { messages, setMessages, sendMessage, isUserTyping, typingUsers, userList, deleteMessage, editMessage };
 };
 
 export default useSocket;

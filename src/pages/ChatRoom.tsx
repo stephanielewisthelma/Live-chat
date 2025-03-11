@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import ChatBubble from "../components/ChatBubble";
-import { DB_Message, DB_Null_Message, JWT_User, JWT_User_null, room } from "../config/interface";
+import { DB_Message, DB_Null_Message, JWT_User, JWT_User_null, MessageEdit, messageEdit_null, room } from "../config/interface";
 import { FiSend } from "react-icons/fi";
 import { jwtDecode } from "jwt-decode";
 import useSocket from "../config/useWebSocket.ts";
@@ -14,12 +14,14 @@ import { useNavigate } from "react-router-dom";
 const URL = "http://localhost:8000"
 
 const ChatRoom = () => {
-  const {sendMessage, isUserTyping, typingUsers, userList, messages, setMessages, deleteMessage} = useSocket();
+  const {sendMessage, isUserTyping, typingUsers, userList, messages, setMessages, deleteMessage, editMessage} = useSocket();
   const navigate = useNavigate();
   const [msgInput, setMsgInput] = useState("");
   const [user, setUser] = useState<JWT_User>(JWT_User_null);
   const [dropDown, setDropDown] = useState(false);
   const [bubbledropDown, setBubbleDropDown] = useState<DB_Message|null>(null);
+  const [editMode, setEditMode] = useState(false);
+  const [editingMessage, setEditingMessage] = useState<MessageEdit>(messageEdit_null);
   const chatRef = useRef<HTMLDivElement|null>(null);
   
   useEffect(()=>{
@@ -56,6 +58,22 @@ const ChatRoom = () => {
       deleteMessage(id);
     })
   };
+
+  const prepareEdit = async (id: string, msg: string)=>{
+    setEditingMessage((current)=>({...current, messageId: id, text: msg}));
+    setEditMode(true);
+    setBubbleDropDown(DB_Null_Message);
+  };
+  
+  const handleEditedMessage = async ()=>{
+    await axios.patch(`${URL}/api/messages/editMessage`, editingMessage)
+    .then((response)=>{
+      editMessage(response.data as DB_Message);
+      setEditingMessage(messageEdit_null);
+      setEditMode(false);
+    })
+    
+  };
   
   const newMessage = {
     userId: user.id,
@@ -72,7 +90,7 @@ const ChatRoom = () => {
     }
   };
 
-  const handleKeyDown = async (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+  const handleKeyDownMain = async (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (!e.shiftKey && e.key === "Enter") {
       e.preventDefault();
 
@@ -82,6 +100,21 @@ const ChatRoom = () => {
           sendMessage(room, response.data as DB_Message);
         })
         setMsgInput('');
+      }
+    }
+  };
+
+  const handleKeyDownEdit = async (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (!e.shiftKey && e.key === "Enter") {
+      e.preventDefault();
+
+      if(editingMessage.text !== '') {
+        await axios.patch(`${URL}/api/messages/editMessage`, editingMessage)
+        .then((response)=>{
+          editMessage(response.data as DB_Message);
+          setEditingMessage(messageEdit_null);
+          setEditMode(false);
+        })
       }
     }
   };
@@ -176,7 +209,7 @@ const ChatRoom = () => {
                     {
                       user &&
                       <ChatBubble user={user} data={msgObject} bubbbleDropdown={handleBubble} 
-                        currentBubble={bubbledropDown!} deleteMsg={handleDelete}
+                        currentBubble={bubbledropDown!} deleteMsg={handleDelete} editMsg={prepareEdit}
                       />
                     }
                   </div>
@@ -201,19 +234,36 @@ const ChatRoom = () => {
             <div className="auto-scroll-ref" ref={chatRef}></div>
           </div>
 
-          <div className="chat-input-div">
-            <textarea className="chat-input" placeholder="Type a message ..."
-            value={msgInput}
-            onChange={(e)=>{
-              setMsgInput(e.target.value);
-              isUserTyping();
-            }}
-            onKeyDown={handleKeyDown} ></textarea>
+          {
+            editMode?
+            <div className="chat-input-div">
+              <textarea className="chat-input" placeholder="Type a message ..."
+              value={editingMessage.text}
+              onChange={(e)=>{
+                setEditingMessage((current)=>({...current, text: e.target.value}));
+                isUserTyping();
+              }}
+              onKeyDown={handleKeyDownEdit} ></textarea>
 
-            <button className="send-msg-butn" onClick={handleMessage}>
-              <FiSend className="send-icon"/>
-            </button>
-          </div>
+              <button className="send-msg-butn" onClick={handleEditedMessage}>
+                <FiSend className="send-icon"/>
+              </button>
+            </div>
+            :
+            <div className="chat-input-div">
+              <textarea className="chat-input" placeholder="Type a message ..."
+              value={msgInput}
+              onChange={(e)=>{
+                setMsgInput(e.target.value);
+                isUserTyping();
+              }}
+              onKeyDown={handleKeyDownMain} ></textarea>
+
+              <button className="send-msg-butn" onClick={handleMessage}>
+                <FiSend className="send-icon"/>
+              </button>
+            </div>
+          }
         </div>
       </div>
     </>

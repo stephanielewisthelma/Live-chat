@@ -94,6 +94,11 @@ export interface NewMessage {
   text: string;
 }
 
+export interface MessageEdit {
+  messageId: string;
+  text: string;
+}
+
 
 export const DB_Null_User = {
   id: '',
@@ -120,4 +125,9 @@ export const DB_Null_Message = {
   createdAt: null,
   updatedAt: null,
   user: DB_Null_User
+}
+
+export const messageEdit_null = {
+  messageId: '',
+  text: ''
 }
