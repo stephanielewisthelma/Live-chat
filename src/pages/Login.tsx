@@ -23,13 +23,15 @@ const Login = () => {
             toast.error('Password must be at least 8 characters')
         }else{
             try {
-                await axios.post(`${URL}/auth/login`, submitData)
+                await axios.post(`${URL}/api/auth/login`, submitData)
                 .then((response)=>{
+                    console.log(response.data);
                     localStorage.setItem('liveChatToken', response.data.accessToken);
                     toast.success('Login successful');
                     navigate('/chatroom');
                 })
             } catch (error) {
+                console.log(error)
                 if(axios.isAxiosError(error)) {
                     toast.error(error.response?.data.message || "Network error");
                 }else{

@@ -1,9 +1,9 @@
 import { jwtDecode } from "jwt-decode";
 import { useEffect, useState } from "react";
 import { io, Socket } from "socket.io-client";
-import { DB_Message, JWT_User, room, WS_User } from "./interface";
+import { DB_Message, JWT_User, room, URL, WS_User } from "./interface";
 
-const SOCKET_URL = "http://localhost:8000";
+const SOCKET_URL = URL;
 
 const useSocket = () => {
     const [socket, setSocket] = useState<Socket | null>(null);

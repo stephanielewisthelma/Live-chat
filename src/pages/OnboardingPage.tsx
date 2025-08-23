@@ -24,7 +24,7 @@ const OnboardingPage = () => {
             toast.error('Password must be at least 8 characters')
         }else{
             try {
-                await axios.post(`${URL}/user/signup`, submitData)
+                await axios.post(`${URL}/api/user/signup`, submitData)
                 .then((response)=>{
                     localStorage.setItem('liveChatEmail', email);
                     toast.success(response.data.message);
