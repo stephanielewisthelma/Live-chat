@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import ChatBubble from "../components/ChatBubble";
-import { DB_Message, DB_Null_Message, JWT_User, JWT_User_null, MessageEdit, messageEdit_null, room } from "../config/interface";
+import { DB_Message, DB_Null_Message, JWT_User, JWT_User_null, MessageEdit, messageEdit_null, room, URL } from "../config/interface";
 import { FiSend } from "react-icons/fi";
 import { jwtDecode } from "jwt-decode";
 import useSocket from "../config/useWebSocket.ts";
@@ -11,7 +11,6 @@ import { HiOutlineLogout } from "react-icons/hi";
 import { SlOptionsVertical } from "react-icons/sl";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-const URL = "http://localhost:8000"
 
 const ChatRoom = () => {
   const {sendMessage, isUserTyping, typingUsers, userList, messages, setMessages, deleteMessage, editMessage} = useSocket();

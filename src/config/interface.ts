@@ -1,4 +1,4 @@
-export const URL = 'http://localhost:8000/api'
+export const URL = 'https://live-chat-backend-2.vercel.app'
 
 export const room: string = "chatroom1";
 
